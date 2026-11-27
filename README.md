@@ -49,4 +49,4 @@ ASP.NET Core · EF Core · SQL Server 2022 · k6 · Toxiproxy · Docker Compose
 
 ---
 
-Gaston Lucero · [LinkedIn](https://www.linkedin.com/in/gaston-skamlec-8bb339201/)
+Gaston Lucero · [LinkedIn](https://www.linkedin.com/in/gastonskamlec/)
