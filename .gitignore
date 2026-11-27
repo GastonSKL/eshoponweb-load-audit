@@ -1,0 +1,8 @@
+# eShopOnWeb clone (see README: clone it at commit 605beac)
+app/
+
+# Local tooling
+.claude/
+
+# Sales landing, not part of the public audit
+landing/

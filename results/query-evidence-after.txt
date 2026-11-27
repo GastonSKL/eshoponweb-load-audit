@@ -1,0 +1,8 @@
+   CPU time = 0 ms, elapsed time = 3 ms.
+Table 'Baskets'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   CPU time = 0 ms,  elapsed time = 0 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
+PK_Baskets                                                                                                                      
+IX_Baskets_BuyerId                                                                                                              
+PK_Orders                                                                                                                       
+IX_Orders_BuyerId                                                                                                               

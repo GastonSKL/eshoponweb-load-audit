@@ -1,0 +1,53 @@
+# Load test lab for eShopOnWeb.
+# App and database run with capped CPU; SQL traffic goes through Toxiproxy so cloud latency can be simulated.
+name: eshop-lab
+
+x-app-env: &app-env
+  ASPNETCORE_ENVIRONMENT: Docker
+  ASPNETCORE_URLS: http://+:8080
+  ConnectionStrings__CatalogConnection: "Server=toxiproxy,21433;Initial Catalog=Microsoft.eShopOnWeb.CatalogDb;User Id=sa;Password=@someThingComplicated1234;TrustServerCertificate=true;"
+  ConnectionStrings__IdentityConnection: "Server=toxiproxy,21433;Initial Catalog=Microsoft.eShopOnWeb.Identity;User Id=sa;Password=@someThingComplicated1234;TrustServerCertificate=true;"
+  Logging__LogLevel__Default: Warning
+  Logging__LogLevel__Microsoft: Warning
+  # The app requires a Seq endpoint at startup; none runs in the lab, so point it at a dead port
+  # and turn off its health check.
+  ConnectionStrings__seq: http://localhost:5341
+  Aspire__Seq__DisableHealthChecks: "true"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "@someThingComplicated1234"
+      ACCEPT_EULA: "Y"
+    ports: ["14333:1433"]
+    cpus: 2
+    mem_limit: 4g
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes: ["./toxiproxy.json:/config/toxiproxy.json:ro"]
+    ports: ["8474:8474"]
+    depends_on: [sqlserver]
+
+  web:
+    build: { context: "${APP_DIR:-../app}", dockerfile: src/Web/Dockerfile }
+    image: eshop-lab-web
+    environment:
+      <<: *app-env
+      baseUrls__apiBase: http://localhost:5200/api/
+    ports: ["5106:8080"]
+    cpus: 2
+    mem_limit: 2g
+    depends_on: [toxiproxy]
+
+  publicapi:
+    build: { context: "${APP_DIR:-../app}", dockerfile: src/PublicApi/Dockerfile }
+    image: eshop-lab-api
+    environment:
+      <<: *app-env
+    ports: ["5200:8080"]
+    cpus: 2
+    mem_limit: 2g
+    depends_on: [toxiproxy]

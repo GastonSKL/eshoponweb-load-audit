@@ -1,0 +1,2 @@
+rate,achieved_rate,failed_pct,dropped,home_p95,add_p50,add_p95,add_p99,basket_p50,basket_p95,basket_p99,sql_cpu_pct,web_cpu_pct
+100,86.4,0.00,693,1504,6665,8291,8691,5040,6464,6760,11,182

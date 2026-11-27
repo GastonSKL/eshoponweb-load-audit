@@ -1,0 +1,6 @@
+profile=steps iterations=11124 rate=28.5/s
+http_req_failed=0.00%  dropped_iterations=13
+t_home             p50=14ms p95=25ms p99=85ms n=
+t_add_to_basket    p50=30ms p95=769ms p99=1124ms n=
+t_basket           p50=44ms p95=704ms p99=1011ms n=
+http_req_duration  p50=17ms p95=126ms p99=899ms n=
